@@ -1,0 +1,1390 @@
+{
+  "exit_reason": "max_iterations (5)",
+  "original_description": "Design and scaffold production-quality systems \u2014 including agentic applications with LLMs, multi-agent orchestration, RAG, and tool-use \u2014 by interrogating the user before writing any code. Trigger when the user wants to build, design, create, architect, or plan a new application, service, platform, API, microservice, agent, multi-agent system, RAG pipeline, or internal tool. Also trigger when the user describes a problem that needs a software solution, asks for architecture advice, wants a project scaffolded, or says something like \"help me design a system for Z\" or \"what should my app architecture look like\" or \"I need an agent that can X\". This skill is designed to be pushy \u2014 use it whenever system design is in scope, even if the user isn't explicitly asking for it. During the design phase, this skill fans out research subagents to investigate specific aspects of the system being designed (technology choices, compliance, competitor analysis, UX patterns) and aggregates their findings before producing the design document. The skill's core philosophy is: build platforms, not point solutions; design for absence (the system should survive without its creator); automate decisions, not just tasks; instrument everything from day one. SKILL.md contains the full interrogation framework and workflow. Reference files contain deep dives on technical architecture patterns, agent architecture patterns, and UX psychology principles.",
+  "best_description": "Design and scaffold production-quality systems \u2014 including agentic applications with LLMs, multi-agent orchestration, RAG, and tool-use \u2014 by interrogating the user before writing any code. Trigger when the user wants to build, design, create, architect, or plan a new application, service, platform, API, microservice, agent, multi-agent system, RAG pipeline, or internal tool. Also trigger when the user describes a problem that needs a software solution, asks for architecture advice, wants a project scaffolded, or says something like \"help me design a system for Z\" or \"what should my app architecture look like\" or \"I need an agent that can X\". This skill is designed to be pushy \u2014 use it whenever system design is in scope, even if the user isn't explicitly asking for it. During the design phase, this skill fans out research subagents to investigate specific aspects of the system being designed (technology choices, compliance, competitor analysis, UX patterns) and aggregates their findings before producing the design document. The skill's core philosophy is: build platforms, not point solutions; design for absence (the system should survive without its creator); automate decisions, not just tasks; instrument everything from day one. SKILL.md contains the full interrogation framework and workflow. Reference files contain deep dives on technical architecture patterns, agent architecture patterns, and UX psychology principles.",
+  "best_score": "4/8",
+  "best_train_score": "6/12",
+  "best_test_score": "4/8",
+  "final_description": "Use when the user wants to BUILD or DESIGN a NEW system from scratch and needs architectural guidance. Trigger for: \"I'm building,\" \"we need,\" \"help me design,\" \"thoughts on architecture,\" \"what should the architecture look like,\" or descriptions of what they want to create. Covers web apps, APIs, SaaS, internal tools, agents, multi-agent systems, RAG pipelines. Apply before greenfield code. Key signal: creating something NEW from scratch, not working with existing code. Do NOT use for debugging, code review, fixing bugs, procedural questions (\"how do I center a div\"), or questions about existing systems.",
+  "iterations_run": 5,
+  "holdout": 0.4,
+  "train_size": 12,
+  "test_size": 8,
+  "history": [
+    {
+      "iteration": 1,
+      "description": "Design and scaffold production-quality systems \u2014 including agentic applications with LLMs, multi-agent orchestration, RAG, and tool-use \u2014 by interrogating the user before writing any code. Trigger when the user wants to build, design, create, architect, or plan a new application, service, platform, API, microservice, agent, multi-agent system, RAG pipeline, or internal tool. Also trigger when the user describes a problem that needs a software solution, asks for architecture advice, wants a project scaffolded, or says something like \"help me design a system for Z\" or \"what should my app architecture look like\" or \"I need an agent that can X\". This skill is designed to be pushy \u2014 use it whenever system design is in scope, even if the user isn't explicitly asking for it. During the design phase, this skill fans out research subagents to investigate specific aspects of the system being designed (technology choices, compliance, competitor analysis, UX patterns) and aggregates their findings before producing the design document. The skill's core philosophy is: build platforms, not point solutions; design for absence (the system should survive without its creator); automate decisions, not just tasks; instrument everything from day one. SKILL.md contains the full interrogation framework and workflow. Reference files contain deep dives on technical architecture patterns, agent architecture patterns, and UX psychology principles.",
+      "train_passed": 6,
+      "train_failed": 6,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "failed": 6,
+      "total": 12,
+      "results": [
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "description": "Use this skill when the user wants to build, design, or architect a new software system \u2014 whether it's a web app, API, internal tool, multi-agent system, or RAG pipeline. Trigger for phrases like \"help me design,\" \"what should the architecture look like,\" \"I'm building a system for,\" \"thoughts on architecture,\" or when the user describes a problem that needs a software solution. This skill interrogates the user, fans out research subagents to investigate technology choices and domain patterns, then produces a comprehensive design document and scaffold. Apply before writing any code for a new project \u2014 even if the user doesn't explicitly ask for design help. Do NOT use for code review, debugging, fixing specific bugs, or answering questions about existing codebases.",
+      "train_passed": 6,
+      "train_failed": 6,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "failed": 6,
+      "total": 12,
+      "results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "description": "Use when the user is starting a NEW project and asks you to design, architect, plan, build, or create a system from scratch. Trigger for \"I'm building,\" \"we need,\" \"help me design,\" \"thoughts on architecture,\" or when they describe what they want to make and ask how to structure it. This includes web apps, APIs, SaaS products, internal tools, multi-agent systems, RAG pipelines, or any new software system. Apply before writing code for greenfield projects. Do NOT use for: debugging existing code, code review, fixing bugs, answering questions about existing systems, or procedural questions like \"how do I center a div.\" The key signal is: the user wants to create something NEW and needs architectural guidance on structure, tech choices, and design before implementation begins.",
+      "train_passed": 6,
+      "train_failed": 6,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "failed": 6,
+      "total": 12,
+      "results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "description": "Use when the user wants to build a NEW system and needs architectural guidance. Trigger for \"I'm building,\" \"we need,\" \"help me design,\" \"thoughts on architecture,\" or descriptions of what they want to create. Covers web apps, APIs, SaaS, internal tools, agents, multi-agent systems, RAG pipelines. Apply before greenfield code. Key signal: creating something NEW from scratch. Do NOT use for debugging, code review, fixing bugs, procedural questions like \"how do I center a div,\" or questions about existing systems.",
+      "train_passed": 6,
+      "train_failed": 6,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "failed": 6,
+      "total": 12,
+      "results": [
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "description": "Use when the user wants to BUILD or DESIGN a NEW system from scratch and needs architectural guidance. Trigger for: \"I'm building,\" \"we need,\" \"help me design,\" \"thoughts on architecture,\" \"what should the architecture look like,\" or descriptions of what they want to create. Covers web apps, APIs, SaaS, internal tools, agents, multi-agent systems, RAG pipelines. Apply before greenfield code. Key signal: creating something NEW from scratch, not working with existing code. Do NOT use for debugging, code review, fixing bugs, procedural questions (\"how do I center a div\"), or questions about existing systems.",
+      "train_passed": 6,
+      "train_failed": 6,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "failed": 6,
+      "total": 12,
+      "results": [
+        {
+          "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "How do I center a div vertically and horizontally with flexbox?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

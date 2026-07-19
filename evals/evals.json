@@ -1,0 +1,57 @@
+{
+  "skill_name": "system-builder",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I want to build an AI research assistant that helps our product team do competitive analysis. The idea is: a user describes a competitor or market question, and the agent fans out to research the web, crawl their docs, check their pricing page, look at review sites, and then synthesizes everything into a structured report. It should be able to handle maybe 20-30 research requests per day. We're a Python shop with about 8 engineers, some of whom have played with LangChain before. We need it deployed internally first but might productize it later. What architecture do you recommend and can you help scaffold the project?",
+      "expected_output": "A system design document and project scaffold for an AI research assistant agent with web search, web crawling, and report generation capabilities, including multi-agent orchestration for parallel research.",
+      "files": [],
+      "expectations": [
+        "The output includes a system design document with agent architecture (at minimum a supervisor + research subagents pattern)",
+        "The output recommends specific agent topology (swarm/fan-out for parallel research, supervisor for synthesis)",
+        "The output includes a project scaffold with Python agent structure (agents/ tools/ evals/ etc.)",
+        "The design accounts for rate limiting, cost tracking per research run, and quality eval",
+        "The skill uses the Research Fan-Out capability to investigate agent framework choices or similar tools during design"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I need to build a customer support ticketing system for my SaaS company. We have 5 engineers and about 10,000 customers right now, growing maybe 20% per year. It needs to handle email integration (support@ourdomain.com -> create ticket), team assignments with round-robin, internal notes, SLA tracking, and basic reporting on response times and volume. We're a Python shop, mostly Django, and we deploy on AWS. Can you help me design and scaffold this?",
+      "expected_output": "A system design document and project scaffold for a support ticketing system with Django/Python on AWS, including architecture recommendations for email integration, team assignment logic, SLA tracking, and reporting.",
+      "files": [],
+      "expectations": [
+        "The output includes a system design document with architecture overview, component design, data model, and UX considerations",
+        "The output recommends specific architecture patterns (modular monolith vs microservices, event-driven for email processing, etc.)",
+        "The output includes a project scaffold with Django project structure, configuration files, and starter code",
+        "The skill correctly identifies this as a good fit for a modular monolith with async email processing",
+        "The design accounts for SLA tracking as a key concern and recommends an approach"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We're building a real-time analytics dashboard for our e-commerce platform. We need to ingest ~1000 events per second from our storefront (page views, add-to-cart, purchases), process them in real-time to update metrics (conversion funnel, revenue, top products), and serve a web dashboard that updates every few seconds. We also need daily summary reports emailed to stakeholders. Our team is small — just 3 engineers. We're already on GCP and use Node.js/TypeScript for most things. What should the architecture look like? Can you help me get started with the project structure?",
+      "expected_output": "A system design document and project scaffold for a real-time analytics pipeline on GCP with Node.js/TypeScript, covering event ingestion, stream processing, dashboard serving, and scheduled reporting.",
+      "files": [],
+      "expectations": [
+        "The output includes a system design document with data flow diagrams for real-time event processing",
+        "The output recommends appropriate streaming technology (Pub/Sub, Dataflow, or similar) for 1000 events/sec",
+        "The output recommends a CQRS or event-sourcing pattern to separate write (events) from read (dashboard metrics)",
+        "The output includes a project scaffold with Node.js/TypeScript structure and starter code",
+        "The design accounts for the small team size and recommends appropriate managed services"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need to build an internal tool for our legal department to manage contracts. About 50 users total. They need: document upload with OCR for printed contracts, full-text search, approval workflows (draft -> review -> approved -> signed), version tracking, and audit logging of every action. It needs SSO integration with our Okta, and we need all data to stay within our on-premises data center for compliance reasons. We have 2 developers who can work on this. I'm not sure what stack to use — maybe something simple that can handle the document stuff. What do you recommend?",
+      "expected_output": "A system design document and project scaffold for an on-premises contract management tool with document OCR, search, approval workflows, version tracking, and audit logging.",
+      "files": [],
+      "expectations": [
+        "The output includes a system design document addressing on-premises deployment constraints",
+        "The output recommends appropriate technology choices for full-text search and document processing",
+        "The output recommends an architecture suitable for a small team (2 devs) to build and maintain",
+        "The design accounts for audit logging and compliance requirements",
+        "The output includes a project scaffold with appropriate directory structure and configuration"
+      ]
+    }
+  ]
+}

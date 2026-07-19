@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Hey, I'm building a REST API for a property management platform. We're a Python shop using FastAPI, need PostgreSQL, about 500 property managers will use it. Can you help me structure this?",
+    "should_trigger": true
+  },
+  {
+    "query": "ok so we need to build an agent that can answer customer questions from our knowledge base docs. Probably need RAG with a vector db. Team of 4, Python, deploying on AWS. thoughts on architecture?",
+    "should_trigger": true
+  },
+  {
+    "query": "I need to build a quick internal dashboard for our ops team to track deployments. Like 20 users max. Maybe something with a simple React frontend and a Node backend. What stack should I use?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're splitting our monolith into services. 6 teams, each owning a domain. TypeScript, Kafka, deploying to K8s. How should we define service boundaries?",
+    "should_trigger": true
+  },
+  {
+    "query": "i want to build a saas for freelancers to manage invoices. solo dev, using nextjs + supabase. what should the mvp look like and how should I structure the db?",
+    "should_trigger": true
+  },
+  {
+    "query": "we need a multi-agent system where one agent does research, another writes content, and a third reviews it. like an automated content production pipeline. python, probably langgraph. how would you design this?",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm building an internal developer platform for our org of 30 engineers. We want self-service environments, CI/CD templates, and a service catalog. What's the right approach?",
+    "should_trigger": true
+  },
+  {
+    "query": "Need to design a real-time data pipeline that ingests clickstream data, processes for fraud detection, stores in both a dashboard DB and a data lake. ~5000 events/sec.",
+    "should_trigger": true
+  },
+  {
+    "query": "Building a healthcare patient portal. Needs HIPAA compliance, EHR integration via FHIR, patient scheduling, and secure messaging. React frontend. Help me design this.",
+    "should_trigger": true
+  },
+  {
+    "query": "just me and another dev building a b2b booking platform. django + react + postgres. need calendar integration, invoicing, and a client portal. thoughts on architecture?",
+    "should_trigger": true
+  },
+  {
+    "query": "my docker compose build is failing with exit code 137 on the web service. anyone know what causes this?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you review my FastAPI routes? I think the error handling could be better but want a second opinion.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Django app on Elastic Beanstalk is running out of memory after the last deploy. What should I check?",
+    "should_trigger": false
+  },
+  {
+    "query": "how do i write a query to get the top 10 customers by revenue in the last month? using postgresql.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Python function that validates email addresses and returns a clean domain name.",
+    "should_trigger": false
+  },
+  {
+    "query": "What's the correct way to use pytest fixtures with Django's database? I keep getting 'no such table' errors.",
+    "should_trigger": false
+  },
+  {
+    "query": "My React app keeps re-rendering in an infinite loop when I update state in useEffect. Here's my code...",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I center a div vertically and horizontally with flexbox?",
+    "should_trigger": false
+  },
+  {
+    "query": "whats the best git workflow for a team of 8? squash merge vs rebase vs merge commits?",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what 'async with' does in Python and when to use context managers vs decorators",
+    "should_trigger": false
+  }
+]
